@@ -275,8 +275,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 #pinErr{color:var(--red);font-size:14px;min-height:20px;margin:6px 0 0}
 #estat{font-size:13px;color:var(--soft);margin:12px 0 0}
 </style>
-<section id="v-mare" class="vista band" aria-label="Tauler de la mare"><div class="wrap">
-  <div class="retol"><h2>Qui regala què</h2><p>El tauler de la mare</p></div>
+<section id="v-mare" class="vista band" aria-label="Tauler de Ses Majestats"><div class="wrap">
+  <div class="retol"><h2>Qui regala què</h2><p>El tauler de Ses Majestats</p></div>
   <div id="porta">
     <p>Escriu el codi per gestionar les assignacions.</p>
     <form id="fPin" class="pin"><input id="pin" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Codi"><button>Entra</button></form>
@@ -299,7 +299,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visibl
   <a href="#carta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 7 L12 14 L21 7"/></svg>Carta</a>
   <a href="#botiga"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11"/><rect x="3" y="6" width="18" height="4"/><path d="M12 6 V21 M12 6 C8 1 5 5 12 6 C19 5 16 1 12 6"/></svg>Botiga</a>
   <a href="#llibres"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 4 H8 V20 H4Z M9 6 H13 V20 H9Z M15 5 L19 4 L21 19 L17 20Z"/></svg>Llibres</a>
-  <a href="#mare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 4 H15 V7 H9Z"/><rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 12 H15 M9 16 H13"/></svg>Mare</a>
+  <a href="#majestats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 4 H15 V7 H9Z"/><rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 12 H15 M9 16 H13"/></svg>Majestats</a>
 </nav>
 
 <script>
@@ -398,7 +398,7 @@ function renderLlibres(){
 function caixa(id){
   let h=`<div class="caixa"><h3>Qui el regala</h3>${xip(id)}`;
   if(mare)h+=`<div class="ed"><input list="noms" id="inQui" value="${esc(assig[id]||'')}" placeholder="Àvia, tiets…" aria-label="Qui el regala"><button id="desa" data-id="${id}">Desa</button></div>`;
-  else h+=`<p class="nota">Les assignacions les gestiona la mare des del seu tauler.</p>`;
+  else h+=`<p class="nota">Les assignacions les gestionen Ses Majestats des del seu tauler.</p>`;
   return h+'</div>';
 }
 function renderRegal(id){
@@ -423,11 +423,11 @@ function renderMare(){
   const item=id=>`<li><a href="${id.startsWith('ll-')?'#llibre-'+id.slice(3):'#regal-'+id}">${esc(nomDe(id))}</a></li>`;
   $('tauler').innerHTML=(grups['']?`<div class="cistella lliure"><h3>Per assignar <small>${grups[''].length}</small></h3><ul>${grups[''].map(item).join('')}</ul></div>`:'')+
     ord.map(k=>`<div class="cistella"><h3>La cistella de ${esc(k)} <small>${grups[k].length}</small></h3><ul>${grups[k].map(item).join('')}</ul></div>`).join('')+
-    `<div class="cistella"><button id="surt">Surt del mode mare</button></div>`;
+    `<div class="cistella"><button id="surt">Surt del tauler</button></div>`;
 }
 function noms(){let dl=$('noms');if(!dl){dl=document.createElement('datalist');dl.id='noms';document.body.appendChild(dl)}dl.innerHTML=[...new Set(Object.values(assig))].map(n=>`<option value="${esc(n)}">`).join('')}
 
-const VISTES={inici:'v-inici',carta:'v-carta',botiga:'v-botiga',llibres:'v-llibres',mare:'v-mare'};
+const VISTES={inici:'v-inici',carta:'v-carta',botiga:'v-botiga',llibres:'v-llibres',majestats:'v-mare'};
 function ruta(scroll){
   const h=(location.hash||'#inici').slice(1);let v=VISTES[h],nav=h;
   if(!v&&h.startsWith('regal-')&&renderRegal(h.slice(6))){v='v-det';nav='botiga'}
@@ -448,7 +448,7 @@ async function desa(id,val){
   if(val)assig[id]=val;else delete assig[id];
   tot();
   try{const ok=await rpc('carta_nadal_assigna',{p_pin:pin,p_item:id,p_qui:val});
-    if(!ok){assig=abans;mare=false;pin='';ls.set('pin','');tot();$('estat').textContent='El codi ja no és vàlid. Torna a entrar al tauler de la mare.';}
+    if(!ok){assig=abans;mare=false;pin='';ls.set('pin','');tot();$('estat').textContent='El codi ja no és vàlid. Torna a entrar al tauler de Ses Majestats.';}
     else $('estat').textContent='';
   }catch(e){assig=abans;tot();$('estat').textContent=String(e.message).includes('massa_intents')?'Massa intents seguits. Espera uns minuts.':"No s'ha pogut desar. Revisa la connexió i torna-ho a provar."}
 }
