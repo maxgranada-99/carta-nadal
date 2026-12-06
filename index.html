@@ -171,6 +171,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visibl
       <a class="acces" href="#llibres"><svg viewBox="0 0 46 46"><rect x="6" y="8" width="8" height="30" fill="#2f6b51" stroke="#1b1b1b" stroke-width="2"/><rect x="15" y="12" width="8" height="26" fill="#b3261e" stroke="#1b1b1b" stroke-width="2"/><rect x="24" y="6" width="7" height="32" fill="#d9a030" stroke="#1b1b1b" stroke-width="2"/><path d="M32 12 L39 10 L44 37 L37 39Z" fill="#3c6fb3" stroke="#1b1b1b" stroke-width="2"/><rect x="3" y="38" width="41" height="4" fill="#8a5a2b"/></svg><span><b>La prestatgeria</b><small>10 llibres</small></span></a>
       <a class="acces" href="#botiga" data-lliure><svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="17" fill="#fbf0d9" stroke="#1b1b1b" stroke-width="2.2"/><path d="M23 13 V24 L30 28" stroke="#1b1b1b" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><span><b>Què queda per assignar</b><small id="aLliure"></small></span></a>
     </div>
+    <p style="text-align:center;margin:22px 0 0"><button id="repica" style="background:none;border:0;color:var(--soft);text-decoration:underline;font-size:14px">Torna a fer cagar el Tió</button></p>
   </div></div>
 </section>
 
@@ -473,7 +474,7 @@ const pica=()=>{if(cops>=3)return;const t=$('tio');t.classList.remove('cop');voi
   $('eMsg').textContent=['Un altre cop!',"L'últim, que ja hi és!",'El Tió ha cagat una carta'][cops-1];
   if(cops===3){$('obre').style.visibility='visible';$('obre').focus()}};
 $('tio').addEventListener('click',pica);$('tio').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pica()}});
-$('obre').addEventListener('click',tanca);$('salta').addEventListener('click',tanca);
+$('obre').addEventListener('click',tanca);$('repica').addEventListener('click',()=>{ls.set('tio','');cops=0;document.querySelectorAll('.cops span').forEach(x=>x.classList.remove('on'));$('obre').style.visibility='hidden';$('eMsg').textContent='Dona-li tres cops de bastó per obrir la carta';ent.classList.remove('fora');window.scrollTo(0,0)});$('salta').addEventListener('click',tanca);
 
 carrega();setInterval(carrega,30000);addEventListener('focus',carrega);
 }
