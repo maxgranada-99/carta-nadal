@@ -212,9 +212,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .prod.desig{border:3px solid var(--gold)}.desigtag{align-self:flex-start;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--gold);color:#2b1d02}
 .prod.sorpresa{border:2px dashed var(--gold)}.prod.sorpresa p{margin:0;font-size:14px;color:var(--soft)}
 .aparador{overflow:hidden;margin:0 -2px 18px;padding:4px 0 12px;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.cinta{display:flex;gap:14px;width:max-content;animation:passa var(--dur,40s) linear infinite}
-.aparador:hover .cinta,.aparador:active .cinta,.aparador:focus-within .cinta{animation-play-state:paused}
-@keyframes passa{to{transform:translateX(calc(-50% - 7px))}}
+.cinta{display:flex;gap:14px;width:max-content;will-change:transform}
 @media (prefers-reduced-motion:reduce){.aparador{overflow-x:auto}}
 .xip{align-self:flex-start;font-size:12px;padding:2px 9px;border-radius:999px;border:1px dashed var(--line);color:var(--soft)}
 .xip.si{border:1px solid var(--gold);color:var(--goldink);background:light-dark(#fdf5e3,#2a2311)}
@@ -349,12 +347,24 @@ function renderInici(){
 }
 function renderBotiga(){
   const it=REGALS.map(r=>`<a href="#regal-${r.id}"><span><small>${r.desig?'El gran desig':'Aparador'}</small><b>${esc(r.nom)}</b></span><span class="vin">${DIB[r.id]()}</span></a>`).join('');
-  if(!$('aparador').dataset.fet){$('aparador').innerHTML=`<div class="cinta" style="--dur:${REGALS.length*6}s">${it}${it.replace(/<a /g,'<a tabindex="-1" aria-hidden="true" ')}</div>`;$('aparador').dataset.fet='1'}
+  if(!$('aparador').dataset.fet){$('aparador').innerHTML=`<div class="cinta">${it}${it.replace(/<a /g,'<a tabindex="-1" aria-hidden="true" ')}</div>`;$('aparador').dataset.fet='1';marquee()}
   $('cats').innerHTML=CATS.map(c=>`<button data-c="${c[0]}" aria-pressed="${c[0]===cat}">${c[1]}</button>`).join('');
   const ll=REGALS.filter(r=>cat==='tot'||(cat==='lliure'?!assig[r.id]:r.cat===cat));
   $('graella').innerHTML=ll.map(r=>`<a class="prod${r.desig?' desig':''}" href="#regal-${r.id}"><span class="vin">${DIB[r.id]()}</span><span class="txt">${r.desig?'<span class="desigtag">El gran desig</span>':''}<b>${esc(r.nom)}</b>${xip(r.id)}</span></a>`).join('')+(cat==='tot'?`<div class="prod sorpresa"><span class="vin">${DIB.sorpresa()}</span><span class="txt"><b>I també em podeu sorprendre</b><p>Si teniu una idea que no surt a la carta, endavant.</p></span></div>`:'');
 }
 const FORMA={anna:[44,236],actes:[28,170,'pla'],daisuke:[28,178],dorian:[36,214,'tort'],oligarca:[40,222],far:[30,182],opera:[30,164,'pla'],tiffany:[26,170],porta:[32,200],ocells:[28,196]};
+function marquee(){
+  const ap=$('aparador'),c=ap.querySelector('.cinta');let x=0,t0=null,atura=false,amp=0;
+  const mesura=()=>{const dup=c.querySelector('a[aria-hidden]');amp=dup?dup.offsetLeft:0};
+  const quiet=matchMedia('(prefers-reduced-motion: reduce)').matches;if(quiet)return;
+  ['pointerenter','touchstart','focusin'].forEach(e=>ap.addEventListener(e,()=>atura=true,{passive:true}));
+  ['pointerleave','touchend','touchcancel','focusout'].forEach(e=>ap.addEventListener(e,()=>{atura=false;t0=null},{passive:true}));
+  addEventListener('resize',mesura);
+  const pas=t=>{if(!amp)mesura();if(t0===null)t0=t;const dt=Math.min(t-t0,100);t0=t;
+    if(!atura&&amp&&$('v-botiga').classList.contains('on')){x+=dt*0.028;if(x>=amp)x-=amp;c.style.transform=`translateX(${-x}px)`}
+    requestAnimationFrame(pas)};
+  requestAnimationFrame(pas);
+}
 function renderLlibres(){
   const W=350,H=280;
   const llom=(l,w,ht,tr)=>{const dat=assig['ll-'+l[0]];
