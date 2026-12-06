@@ -361,7 +361,7 @@ function marquee(){
   ['pointerleave','touchend','touchcancel','focusout'].forEach(e=>ap.addEventListener(e,()=>{atura=false;t0=null},{passive:true}));
   addEventListener('resize',mesura);
   const pas=t=>{if(!amp)mesura();if(t0===null)t0=t;const dt=Math.min(t-t0,100);t0=t;
-    if(!atura&&amp&&$('v-botiga').classList.contains('on')){x+=dt*0.028;if(x>=amp)x-=amp;c.style.transform=`translateX(${-x}px)`}
+    if(!atura&&amp&&$('v-botiga').classList.contains('on')){x+=dt*0.015;if(x>=amp)x-=amp;c.style.transform=`translateX(${-x}px)`}
     requestAnimationFrame(pas)};
   requestAnimationFrame(pas);
 }
