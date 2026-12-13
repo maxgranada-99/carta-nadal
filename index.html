@@ -406,14 +406,14 @@ function renderRegal(id){
   $('det').innerHTML=`<a class="tornar" href="#botiga">← Botiga</a><div class="vin">${DIB[r.id]()}</div><h2>${esc(r.nom)}</h2>
   <div class="etq"><span class="tag">${esc(r.tipus)}</span><span class="tag">${esc(CATS.find(c=>c[0]===r.cat)[1])}</span>${r.preu?`<span class="tag">${esc(r.preu)}</span>`:''}</div>
   <p>${esc(r.det)}</p>${r.barat?'<div class="edicio"><b>Compte amb el preu</b><small>Es pot trobar per sota del PVP en altres botigues: val la pena mirar-ho abans de comprar.</small></div>':''}<span class="falta">${esc(r.falta||'')}</span>
-  ${r.link?`<div class="accions"><a class="enllac" href="${esc(r.link)}">Veure el producte</a></div>`:''}${caixa(r.id)}`;
+  ${r.link?`<div class="accions"><a class="enllac" href="${esc(r.link)}" target="_blank" rel="noopener noreferrer">Veure el producte</a></div>`:''}${caixa(r.id)}`;
   return true;
 }
 function renderLlibre(k){
   const l=LLIBRES.find(x=>x[0]===k);if(!l)return false;
   $('det').innerHTML=`<a class="tornar" href="#llibres">← Prestatgeria</a><div class="vin">${coberta(l)}</div><h2>${esc(l[1])}</h2>
   <div class="etq"><span class="tag">${esc(l[2])}</span><span class="tag">${esc(l[3])}</span></div>
-  <p>Número ${LLIBRES.indexOf(l)+1} de ${LLIBRES.length} a la llista de desitjos.</p><div class="edicio"><b>L'edició que vull</b><span>${esc(l[3])} · en català</span><small>Si us plau, aquesta edició i no una altra.</small></div>${l[6]&&l[6].startsWith('https://')?`<div class="accions"><a class="enllac" href="${esc(l[6])}">Veure el llibre</a></div>`:''}${caixa('ll-'+l[0])}`;
+  <p>Número ${LLIBRES.indexOf(l)+1} de ${LLIBRES.length} a la llista de desitjos.</p><div class="edicio"><b>L'edició que vull</b><span>${esc(l[3])} · en català</span><small>Si us plau, aquesta edició i no una altra.</small></div>${l[6]&&l[6].startsWith('https://')?`<div class="accions"><a class="enllac" href="${esc(l[6])}" target="_blank" rel="noopener noreferrer">Veure el llibre</a></div>`:''}${caixa('ll-'+l[0])}`;
   return true;
 }
 function renderMare(){
